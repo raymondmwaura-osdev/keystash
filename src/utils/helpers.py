@@ -44,7 +44,8 @@ def filter_credentials(
         """
         return all(
             True if value == "any"
-            else cred[key] == value
+            # else cred[key] == value
+            else value.lower() in cred[key].lower()
             for key, value in filters.items()
         )
 
